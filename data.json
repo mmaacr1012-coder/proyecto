@@ -76,46 +76,12 @@
             "name": "example"
         },
         {
-            "name": "a",
-            "Sd": "2025-12-03",
-            "Ed": "2025-12-03",
+            "name": "Evento",
+            "Sd": "2025-12-05T00:45:00",
+            "Ed": "2025-12-25T12:01:00",
             "resources": [
                 "Centro de Computacion",
-                "Informatico"
-            ]
-        },
-        {
-            "name": "as",
-            "Sd": "2025-12-03",
-            "Ed": "2025-12-03",
-            "resources": [
-                "Centro de Computacion",
-                "Informatico"
-            ]
-        },
-        {
-            "name": "a",
-            "Sd": "2025-12-03",
-            "Ed": "2025-12-03",
-            "resources": [
-                "Arbitro",
-                "Pelota de futbol"
-            ]
-        },
-        {
-            "name": "a",
-            "Sd": "2025-12-03",
-            "Ed": "2025-12-03",
-            "resources": [
-                "Paracaidas"
-            ]
-        },
-        {
-            "name": "a",
-            "Sd": "2025-12-04T23:30:00",
-            "Ed": "2025-12-04T23:00:00",
-            "resources": [
-                "Centro de Computacion",
+                "Piloto",
                 "Informatico"
             ]
         }

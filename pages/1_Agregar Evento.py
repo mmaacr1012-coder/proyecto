@@ -50,5 +50,4 @@ if(startdate != None):
                 data["eventos"].append(x)
                 Save = st.button("Guardar",on_click=json.dump(data,file,indent=4))
                 if Save: st.success("Evento guardado correctamente")
-                x = None
             else: st.warning("El evento ya existe")
