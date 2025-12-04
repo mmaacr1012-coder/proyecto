@@ -1,0 +1,77 @@
+{
+    "recursos": [
+        {
+            "id": 0,
+            "name": "Centro de Computacion",
+            "h_open": 8,
+            "h_close": 5,
+            "cantidad": 1
+        },
+        {
+            "id": 1,
+            "name": "Informatico",
+            "h_open": 7,
+            "h_close": 6,
+            "cantidad": 2
+        },
+        {
+            "id": 2,
+            "name": "Arbitro",
+            "h_open": 8,
+            "h_close": 5,
+            "cantidad": 2
+        },
+        {
+            "id": 3,
+            "name": "Pelota de futbol",
+            "h_open": 8,
+            "h_close": 7,
+            "cantidad": 5
+        },
+        {
+            "id": 4,
+            "name": "Patineta",
+            "h_open": 12,
+            "h_close": 5,
+            "cantidad": 4
+        },
+        {
+            "id": 5,
+            "name": "Equipo de seguridad",
+            "h_open": 8,
+            "h_close": 5,
+            "cantidad": 30
+        },
+        {
+            "id": 6,
+            "name": "Paracaidas",
+            "h_open": 9,
+            "h_close": 5,
+            "cantidad": 10
+        },
+        {
+            "id": 7,
+            "name": "Avion",
+            "h_open": 10,
+            "h_close": 3,
+            "cantidad": 1
+        },
+        {
+            "id": 8,
+            "name": "Piloto",
+            "h_open": 9,
+            "h_close": 4,
+            "cantidad": 1
+        },
+        {
+            "id": 9,
+            "name": "Pelota de tenis",
+            "h_open": 8,
+            "h_close": 7,
+            "cantidad": 5
+        }
+    ],
+    "eventos": [
+        {}
+    ]
+}

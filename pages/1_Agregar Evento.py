@@ -1,0 +1,40 @@
+import datetime as dt
+import streamlit as st
+import json
+from page_core import rvalido
+
+with open("data.json","r") as file:
+    eventos = json.load(file)
+resources = []
+for x in eventos["recursos"]:
+    resources.append(x["name"])    
+st.title("Agregar Evento")
+st.header("Nombre del evento")
+
+name = st.text_input(
+    "Escriba el nombre aqui",
+)
+if name and len(name.strip()) > 0:
+    col1,col2 = st.columns([0.7,0.3])
+    with col1:
+        startdate = st.date_input(
+                "Seleccione la fecha de inicio:",
+                "today","today",format="DD/MM/YYYY"
+            )
+        enddate = st.date_input("Seleccione la fecha de finalizacion:",
+                startdate,startdate,format="DD/MM/YYYY")    
+    with col2:
+        starttime = st.time_input("hi",value="now",label_visibility="hidden")
+        endtime = st.time_input("hf","now",label_visibility="hidden")
+        
+if():
+    pass
+selection = st.pills("Recursos",options=resources,selection_mode="multi",)
+st.write(selection)
+
+
+verification = rvalido(selection)
+if not verification[0]:
+    st.write(verification[1])
+else:
+    pass
