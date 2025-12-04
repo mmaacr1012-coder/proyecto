@@ -1,12 +1,12 @@
 import datetime as dt
 import streamlit as st
 import json
-from pages.page_core import rvalido
+from pages.page_core import rvalido,validdate
 
 with open("data.json","r") as file:
-    eventos = json.load(file)
+    data = json.load(file)
 resources = []
-for x in eventos["recursos"]:
+for x in data["recursos"]:
     resources.append(x["name"])    
 st.title("Agregar Evento")
 st.header("Nombre del evento")
@@ -14,6 +14,7 @@ st.header("Nombre del evento")
 name = st.text_input(
     "Escriba el nombre aqui",
 )
+startdate = None
 if name and len(name.strip()) > 0:
     col1,col2 = st.columns([0.7,0.3])
     with col1:
@@ -27,14 +28,21 @@ if name and len(name.strip()) > 0:
         starttime = st.time_input("hi",value="now",label_visibility="hidden")
         endtime = st.time_input("hf","now",label_visibility="hidden")
         
-if():
-    pass
-selection = st.pills("Recursos",options=resources,selection_mode="multi",)
-st.write(selection)
+if(startdate != None):
+    
+    
+    selection = st.pills("Recursos",options=resources,selection_mode="multi",)
+    st.write(selection)
 
-
-verification = rvalido(selection)
-if not verification[0]:
-    st.write(verification[1])
-else:
-    pass
+    verification = rvalido(selection)
+    if not verification[0]:
+        st.write(verification[1])
+    elif selection:
+        x = {
+        "name": name,
+        "Sd": startdate.isoformat(),
+        "Ed": enddate.isoformat(),
+        "resources": selection
+        }
+        data["eventos"].append(x)
+        Save = st.button("Guardar",on_click=None)

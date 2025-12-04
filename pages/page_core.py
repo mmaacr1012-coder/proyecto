@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta
 import json
-import sys
-import os
 
 with open("data.json","r") as file:
     data = json.load(file)
@@ -17,7 +15,7 @@ def rvalido(lista):
     elif("Skate" in lista or "Avion" in lista) and "Centro de Computacion" in lista:
         crash = "No puedes entrar con medios de transportes al Centro de Computacion"
         return (False,crash)
-    elif"Informatico"  in lista and ("Pelota de tennis" in lista or "Pelota de futbol" in lista or "Skate" in lista):
+    elif"Informatico"  in lista and ("Pelota de tenis" in lista or "Pelota de futbol" in lista or "Skate" in lista):
         crash = "Al Informatico no le gustan las actividades fisicas"
         return (False,crash)
     elif("Centro de Computacion" in lista) and ("Informatico" not in lista):
@@ -38,5 +36,4 @@ def rvalido(lista):
     else: return (True,)
 
 def validdate(hi,hf):
-    if hf < hi: return False
-    return True
+    pass
