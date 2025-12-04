@@ -2,8 +2,7 @@ from datetime import datetime, timedelta
 import json
 import sys
 import os
-directorio_src = os.path.join(os.path.dirname(__file__), 'proyecto')
-sys.path.append(directorio_src)
+
 with open("data.json","r") as file:
     data = json.load(file)
 recursos = data["recursos"]

@@ -1,7 +1,7 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido
+from pages.page_core import rvalido
 
 with open("data.json","r") as file:
     eventos = json.load(file)
