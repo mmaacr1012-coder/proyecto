@@ -8,16 +8,27 @@ if "flag" not in st.session_state:
 with open("data.json","r") as file:
     if "data" not in st.session_state:
         st.session_state.data = json.load(file)
+if "backup" not in st.session_state:
+    st.session_state.backup = st.session_state.data["eventos"]
+    st.session_state.data["eventos"] = []
 resources = []
 for x in st.session_state.data["recursos"]:
-    resources.append(x["name"])    
-st.title("Agregar Evento")
+    resources.append(x["name"]) 
+st.title("Agregar Evento")  
 st.header("Nombre del evento")
 
+col1, col2 = st.columns([0.7,0.3])
+with col1:
+    st.info("Si carga perdera los eventos no guardados")
+with col2:
+    if st.button("Cargar eventos"):
+        if st.session_state.data["eventos"] != st.session_state.backup:
+            st.session_state.data["eventos"] = st.session_state.backup
+        else: st.warning("Los eventos ya han sido cargados")
 name = st.text_input("Escriba el nombre aqui")
 startdate = None
 if name and len(name.strip()) > 0:
-    col1,col2 = st.columns([0.7,0.3])
+    col1,col2 = st.columns([0.6,0.4])
     with col1:
         startday = st.date_input(
                 "Seleccione la fecha de inicio:",
@@ -54,6 +65,7 @@ elif(startdate != None):
             }
             if x not in st.session_state.data["eventos"]:
                 st.session_state.data["eventos"].append(x)
+                st.session_state.backup.append(x)
                 save_event(st.session_state.data)
                 st.success("Evento guardado correctamente")
             else: st.warning("El evento ya existe")

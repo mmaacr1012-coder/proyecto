@@ -73,22 +73,9 @@
     ],
     "eventos": [
         {
-            "name": "example"
-        },
-        {
-            "name": "Evento",
-            "Sd": "2025-12-05T00:45:00",
-            "Ed": "2025-12-25T12:01:00",
-            "resources": [
-                "Centro de Computacion",
-                "Piloto",
-                "Informatico"
-            ]
-        },
-        {
-            "name": "a",
-            "Sd": "2025-12-04T20:53:00",
-            "Ed": "2025-12-04T22:30:00",
+            "name": "Waos",
+            "Sd": "2025-12-04T21:34:00",
+            "Ed": "2025-12-04T22:04:00",
             "resources": [
                 "Centro de Computacion",
                 "Informatico"
