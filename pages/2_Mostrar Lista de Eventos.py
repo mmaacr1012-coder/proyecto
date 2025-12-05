@@ -3,5 +3,6 @@ import streamlit as st
 import json
 
 with open("data.json","r") as file:
-    data = json.load(file)
-st.write(data)
+    if "data" not in st.session_state:
+        st.session_state.data = json.load(file)
+st.write(st.session_state.data)

@@ -24,10 +24,10 @@ def rvalido(lista):
     elif "Arbitro" in lista and "Pelota de futbol" not in lista and "Pelota de tenis" not in lista:
         crash = "El Arbitro solo asiste a los eventos donde se lleven pelotas"
         return (False,crash)
-    elif("Avion" in lista) and ("piloto" not in lista):
+    elif("Avion" in lista) and ("Piloto" not in lista):
         crash = "El piloto debe manejar el Avion"
         return (False,crash)
-    elif("Avion" in lista) and ("paracaidas" not in lista):
+    elif("Avion" in lista) and ("Paracaidas" not in lista):
         crash = "No se puede utilizar el Avion sin llevar paracaidas"
         return (False,crash)
     elif("Skate" in lista) and ("Protectores" not in lista):
@@ -37,3 +37,6 @@ def rvalido(lista):
 
 def validdate(hi,hf):
     pass
+def save_event(x):
+    with open("data.json","w") as file:
+        json.dump(x,file, indent = 4)    

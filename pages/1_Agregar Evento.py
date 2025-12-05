@@ -1,19 +1,20 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate
+from page_core import rvalido,validdate,save_event
 
+if "flag" not in st.session_state:
+    st.session_state.flag = False
 with open("data.json","r") as file:
-    data = json.load(file)
+    if "data" not in st.session_state:
+        st.session_state.data = json.load(file)
 resources = []
-for x in data["recursos"]:
+for x in st.session_state.data["recursos"]:
     resources.append(x["name"])    
 st.title("Agregar Evento")
 st.header("Nombre del evento")
 
-name = st.text_input(
-    "Escriba el nombre aqui",
-)
+name = st.text_input("Escriba el nombre aqui")
 startdate = None
 if name and len(name.strip()) > 0:
     col1,col2 = st.columns([0.7,0.3])
@@ -26,10 +27,14 @@ if name and len(name.strip()) > 0:
                 startday,startday,format="DD/MM/YYYY")    
     with col2:
         starttime = st.time_input("hi",value="now",label_visibility="hidden")
-        endtime = st.time_input("hf","now",label_visibility="hidden")
+        et = dt.datetime(2025,3,2,0,0)
+        et = dt.datetime.combine(et, starttime)
+        et = (et + dt.timedelta(minutes=30)).time()
+        endtime = st.time_input("hf",et,label_visibility="hidden")
     
     startdate = dt.datetime.combine(startday,starttime)
     enddate = dt.datetime.combine(endday,endtime)
+
 if(startdate != None):
     
     selection = st.pills("Recursos",options=resources,selection_mode="multi",)
@@ -39,15 +44,15 @@ if(startdate != None):
     if not verification[0]:
         st.write(verification[1])
     elif selection:
-        x = {
-        "name": name,
-        "Sd": startdate.isoformat(),
-        "Ed": enddate.isoformat(),
-        "resources": selection
-        }
-        with open("data.json","w") as file:
-            if x not in data["eventos"]: 
-                data["eventos"].append(x)
-                Save = st.button("Guardar",on_click=json.dump(data,file,indent=4))
-                if Save: st.success("Evento guardado correctamente")
+        if st.button("Guardar"):
+            x = {
+                "name": name,
+                "Sd": startdate.isoformat(),
+                "Ed": enddate.isoformat(),
+                "resources": selection
+            }
+            if x not in st.session_state.data["eventos"]:
+                st.session_state.data["eventos"].append(x)
+                save_event(st.session_state.data)
+                st.success("Evento guardado correctamente")
             else: st.warning("El evento ya existe")
