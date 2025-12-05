@@ -36,8 +36,21 @@ def rvalido(lista):
         return (False,crash)
     else: return (True,)
 
-def validdate(hi,hf):
-    if hi>hf:return False
+def validdate(sd,ed):
+    if sd > ed: return False
+    for x in st.session_state.data["eventos"]:
+        if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed: 
+            st.warning("Fecha invalida")
+            return False
+        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > ed: 
+            st.warning("Fecha invalida")
+            return False
+        elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
+            st.warning("Fecha invalida")
+            return False
+        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
+            st.warning("Fecha invalida")
+            return False
     return True
 def load_event():
     if st.session_state.data["eventos"] != st.session_state.backup:
