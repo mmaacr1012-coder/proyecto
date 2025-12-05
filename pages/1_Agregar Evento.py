@@ -35,8 +35,9 @@ if name and len(name.strip()) > 0:
     startdate = dt.datetime.combine(startday,starttime)
     enddate = dt.datetime.combine(endday,endtime)
 
-if(startdate != None):
-    
+if startdate != None and not validdate(starttime,endtime):
+    st.warning("Fecha invalida")
+elif(startdate != None):
     selection = st.pills("Recursos",options=resources,selection_mode="multi",)
     st.write(selection)
 

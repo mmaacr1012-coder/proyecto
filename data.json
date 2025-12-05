@@ -84,6 +84,15 @@
                 "Piloto",
                 "Informatico"
             ]
+        },
+        {
+            "name": "a",
+            "Sd": "2025-12-04T20:53:00",
+            "Ed": "2025-12-04T22:30:00",
+            "resources": [
+                "Centro de Computacion",
+                "Informatico"
+            ]
         }
     ]
 }

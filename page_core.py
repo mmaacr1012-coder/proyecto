@@ -36,7 +36,8 @@ def rvalido(lista):
     else: return (True,)
 
 def validdate(hi,hf):
-    pass
+    if hi>hf:return False
+    return True
 def save_event(x):
     with open("data.json","w") as file:
         json.dump(x,file, indent = 4)    
