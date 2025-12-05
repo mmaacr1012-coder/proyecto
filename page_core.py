@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 import json
+import streamlit as st
 
 with open("data.json","r") as file:
     data = json.load(file)
@@ -38,6 +39,10 @@ def rvalido(lista):
 def validdate(hi,hf):
     if hi>hf:return False
     return True
+def load_event():
+    if st.session_state.data["eventos"] != st.session_state.backup:
+        st.session_state.data["eventos"] = st.session_state.backup
+    else: st.warning("Los eventos ya han sido cargados")
 def save_event(x):
     with open("data.json","w") as file:
         json.dump(x,file, indent = 4)    

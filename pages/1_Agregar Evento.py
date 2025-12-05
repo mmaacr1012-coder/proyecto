@@ -1,7 +1,7 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate,save_event
+from page_core import rvalido,validdate,save_event,load_event
 
 if "flag" not in st.session_state:
     st.session_state.flag = False
@@ -22,9 +22,7 @@ with col1:
     st.info("Si carga perdera los eventos no guardados")
 with col2:
     if st.button("Cargar eventos"):
-        if st.session_state.data["eventos"] != st.session_state.backup:
-            st.session_state.data["eventos"] = st.session_state.backup
-        else: st.warning("Los eventos ya han sido cargados")
+        load_event()
 name = st.text_input("Escriba el nombre aqui")
 startdate = None
 if name and len(name.strip()) > 0:
@@ -65,7 +63,7 @@ elif(startdate != None):
             }
             if x not in st.session_state.data["eventos"]:
                 st.session_state.data["eventos"].append(x)
-                st.session_state.backup.append(x)
+                st.session_state.backup = st.session_state.data["eventos"]
                 save_event(st.session_state.data)
                 st.success("Evento guardado correctamente")
             else: st.warning("El evento ya existe")

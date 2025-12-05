@@ -73,9 +73,17 @@
     ],
     "eventos": [
         {
-            "name": "Waos",
-            "Sd": "2025-12-04T21:34:00",
-            "Ed": "2025-12-04T22:04:00",
+            "name": "1",
+            "Sd": "2025-12-04T21:56:00",
+            "Ed": "2025-12-04T22:26:00",
+            "resources": [
+                "Paracaidas"
+            ]
+        },
+        {
+            "name": "a",
+            "Sd": "2025-12-04T21:58:00",
+            "Ed": "2025-12-04T22:28:00",
             "resources": [
                 "Centro de Computacion",
                 "Informatico"
