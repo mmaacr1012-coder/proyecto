@@ -8,6 +8,13 @@ with open("data.json","r") as file:
 if "backup" not in st.session_state:
     st.session_state.backup = st.session_state.data["eventos"]
     st.session_state.data["eventos"] = []
-if st.button("Cargar Eventos"):
-    load_event()
-st.write(st.session_state.data["eventos"])
+col1,col2 = st.columns(2)
+with col1:
+    if st.button(label="Ir a Agregar Evento"):
+        st.switch_page("pages/1_Agregar Evento.py")
+with col2:
+    if st.button("Cargar Eventos"):
+        load_event()
+if st.session_state.data["eventos"] == []:
+    st.info("No hay ningun evento, crea o carga alguno")
+else: st.write(st.session_state.data["eventos"])
