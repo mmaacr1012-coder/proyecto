@@ -39,6 +39,7 @@ def rvalido(lista):
         crash = "No se puede utilizar la patineta sin proteccion"
         return (False,crash)
     else: return (True,)
+    
 def rvalido2(lista,sd,ed):
     crash = None
     for x in lista:
@@ -50,14 +51,28 @@ def rvalido2(lista,sd,ed):
                     else: crash = f"El recurso {x} no se encuentra disponible en ese horario"
                     return (False,crash)
     return (True,)
-        #if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed: 
-        #    return False
-        #elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > ed: 
-        #    st.warning("El recurso no se encuentra disponible en ese momento")
-        #elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
-        #    st.warning("El recurso no se encuentra disponible en ese momento")
-        #elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
-        #   st.warning("El recurso no se encuentra disponible en ese momento")
+
+def rvalido3(lista,sd,ed):
+    def coinciden(x,sd,ed):
+        if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed:
+            return True
+        elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
+            return True
+        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
+            return True
+        return False
+    for x in lista:
+        in_use = 0
+        for recurso in st.session_state.data["recursos"]:
+            if recurso["name"] == x: cap = recurso["amount"]
+        for y in st.session_state.data["eventos"]:
+            if coinciden(y,sd,ed):
+                for z in y["resources"]:
+                    if z == x: in_use += 1
+                if in_use == cap: 
+                    crash = f"El recurso {x} no se encuentra disponible en ese momento"
+                    return (False,crash)
+    return(True,)
 def load_event():
     if st.session_state.data["eventos"] != st.session_state.backup:
         st.session_state.data["eventos"] = st.session_state.backup

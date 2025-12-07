@@ -1,7 +1,7 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate,save_event,load_event,rvalido2
+from page_core import rvalido,validdate,save_event,load_event,rvalido2,rvalido3
 
 if "flag" not in st.session_state:
     st.session_state.flag = False
@@ -52,10 +52,13 @@ elif(startdate != None):
 
     verification1 = rvalido(selection)
     verification2 = rvalido2(selection,starttime,endtime)
+    verification3 = rvalido3(selection,startdate,enddate)
     if not verification1[0]:
         st.warning(verification1[1])
     elif not verification2[0]:
-        st.warning(f"{verification2[1]}, para saber mas vaya a la seccion recursos")
+        st.warning(f"{verification2[1]}, para saber mas vaya a la seccion Recursos")
+    elif not verification3[0]:
+        st.warning(f"{verification3[1]}, para saber mas vaya a Lista de Eventos")
     elif selection:
         if st.button("Guardar"):
             x = {
