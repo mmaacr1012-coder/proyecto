@@ -54,11 +54,11 @@ def rvalido2(lista,sd,ed):
 
 def rvalido3(lista,sd,ed):
     def coinciden(x,sd,ed):
-        if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed:
+        if datetime.fromisoformat(x["Starts"]) >= sd and datetime.fromisoformat(x["Ends"]) <= ed:
             return True
-        elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
+        elif datetime.fromisoformat(x["Starts"]) <= ed  and datetime.fromisoformat(x["Ends"]) >= ed:
             return True
-        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
+        elif datetime.fromisoformat(x["Starts"]) <= sd and datetime.fromisoformat(x["Ends"]) >= sd:
             return True
         return False
     for x in lista:
@@ -67,7 +67,7 @@ def rvalido3(lista,sd,ed):
             if recurso["name"] == x: cap = recurso["amount"]
         for y in st.session_state.data["eventos"]:
             if coinciden(y,sd,ed):
-                for z in y["resources"]:
+                for z in y["Resources"]:
                     if z == x: in_use += 1
                 if in_use == cap: 
                     crash = f"El recurso {x} no se encuentra disponible en ese momento"

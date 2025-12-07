@@ -62,10 +62,10 @@ elif(startdate != None):
     elif selection:
         if st.button("Guardar"):
             x = {
-                "name": name,
-                "Sd": startdate.isoformat(),
-                "Ed": enddate.isoformat(),
-                "resources": selection
+                "Name": name,
+                "Starts": startdate.isoformat(),
+                "Ends": enddate.isoformat(),
+                "Resources": selection
             }
             if x not in st.session_state.data["eventos"]:
                 st.session_state.data["eventos"].append(x)

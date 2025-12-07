@@ -17,4 +17,4 @@ with col2:
         load_event()
 if st.session_state.data["eventos"] == []:
     st.info("No hay ningun evento, crea o carga alguno")
-else: st.write(st.session_state.data["eventos"])
+else: st.dataframe(st.session_state.data["eventos"],row_height=50)
