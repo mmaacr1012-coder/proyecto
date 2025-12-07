@@ -1,12 +1,16 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 import json
 import streamlit as st
 
 with open("data.json","r") as file:
     data = json.load(file)
 recursos = data["recursos"]
-crash = None
+
+def validdate(sd,ed):
+    if sd >= ed: return False
+    return True
 def rvalido(lista):
+    crash = None
     if "Piloto" in lista and "Arbitro" in lista:
         crash = "El piloto y el Arbitro no pueden estar juntos (se llevan mal)"
         return (False,crash)
@@ -31,27 +35,29 @@ def rvalido(lista):
     elif("Avion" in lista) and ("Paracaidas" not in lista):
         crash = "No se puede utilizar el Avion sin llevar paracaidas"
         return (False,crash)
-    elif("Skate" in lista) and ("Protectores" not in lista):
-        crash = "No se puede utilizar el Skate sin proteccion"
+    elif("Patineta" in lista) and ("Protectores" not in lista):
+        crash = "No se puede utilizar la patineta sin proteccion"
         return (False,crash)
     else: return (True,)
-
-def validdate(sd,ed):
-    if sd > ed: return False
-    for x in st.session_state.data["eventos"]:
-        if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed: 
-            st.warning("Fecha invalida")
-            return False
-        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > ed: 
-            st.warning("Fecha invalida")
-            return False
-        elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
-            st.warning("Fecha invalida")
-            return False
-        elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
-            st.warning("Fecha invalida")
-            return False
-    return True
+def rvalido2(lista,sd,ed):
+    crash = None
+    for x in lista:
+        for y in st.session_state.data["recursos"]:
+            if y["name"] == x:
+                if time.fromisoformat(y["open"]) > sd or time.fromisoformat(y["close"]) < ed:
+                    if x == "Arbitro" or x == "Piloto" or x == "Informatico":
+                        crash = f"El {x} no trabja en ese horario"
+                    else: crash = f"El recurso {x} no se encuentra disponible en ese horario"
+                    return (False,crash)
+    return (True,)
+        #if datetime.fromisoformat(x["Sd"]) > sd and datetime.fromisoformat(x["Ed"]) < ed: 
+        #    return False
+        #elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > ed: 
+        #    st.warning("El recurso no se encuentra disponible en ese momento")
+        #elif datetime.fromisoformat(x["Sd"]) < ed  and datetime.fromisoformat(x["Ed"]) > ed:
+        #    st.warning("El recurso no se encuentra disponible en ese momento")
+        #elif datetime.fromisoformat(x["Sd"]) < sd and datetime.fromisoformat(x["Ed"]) > sd:
+        #   st.warning("El recurso no se encuentra disponible en ese momento")
 def load_event():
     if st.session_state.data["eventos"] != st.session_state.backup:
         st.session_state.data["eventos"] = st.session_state.backup

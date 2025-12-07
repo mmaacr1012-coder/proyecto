@@ -1,7 +1,7 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate,save_event,load_event
+from page_core import rvalido,validdate,save_event,load_event,rvalido2
 
 if "flag" not in st.session_state:
     st.session_state.flag = False
@@ -40,7 +40,7 @@ if name and len(name.strip()) > 0:
         et = dt.datetime.combine(et, starttime)
         et = (et + dt.timedelta(minutes=30)).time()
         endtime = st.time_input("hf",et,label_visibility="hidden")
-    
+        
     startdate = dt.datetime.combine(startday,starttime)
     enddate = dt.datetime.combine(endday,endtime)
 
@@ -50,9 +50,12 @@ elif(startdate != None):
     selection = st.pills("Recursos",options=resources,selection_mode="multi",)
     st.write(selection)
 
-    verification = rvalido(selection)
-    if not verification[0]:
-        st.write(verification[1])
+    verification1 = rvalido(selection)
+    verification2 = rvalido2(selection,starttime,endtime)
+    if not verification1[0]:
+        st.warning(verification1[1])
+    elif not verification2[0]:
+        st.warning(f"{verification2[1]}, para saber mas vaya a la seccion recursos")
     elif selection:
         if st.button("Guardar"):
             x = {
