@@ -9,6 +9,20 @@ recursos = data["recursos"]
 def validdate(sd,ed):
     if sd >= ed: return False
     return True
+def user_rvalido(lista):
+    crash = None
+    for x in lista:
+        if x in st.session_state.data["user_restrictions"]["exclusions"]:
+            for y in st.session_state.data["user_restrictions"]["exclusions"][x]:
+                if y in lista:
+                    crash = f"Los recursos {x} y {y} no pueden usarse simultaneamente"
+                    return (False,crash)
+        if x in st.session_state.data["user_restrictions"]["inclusions"]:
+            for y in st.session_state.data["user_restrictions"]["inclusions"][x]:
+                if y not in lista:
+                    crash = f"Los recursos {x} y {y} deben usarse simultaneamente"
+                    return (False,crash)
+    return (True,)
 def rvalido(lista):
     crash = None
     if "Piloto" in lista and "Arbitro" in lista:
@@ -79,4 +93,4 @@ def load_event():
     else: st.warning("Los eventos ya han sido cargados")
 def save_event(x):
     with open("data.json","w") as file:
-        json.dump(x,file, indent = 4)    
+        json.dump(x,file, indent = 4)

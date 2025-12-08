@@ -1,7 +1,7 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate,save_event,load_event,rvalido2,rvalido3
+from page_core import rvalido,validdate,save_event,load_event,rvalido2,rvalido3,user_rvalido
 
 if "flag" not in st.session_state:
     st.session_state.flag = False
@@ -11,9 +11,8 @@ with open("data.json","r") as file:
 if "backup" not in st.session_state:
     st.session_state.backup = st.session_state.data["eventos"]
     st.session_state.data["eventos"] = []
-resources = []
-for x in st.session_state.data["recursos"]:
-    resources.append(x["name"]) 
+resources = [x["name"] for x in st.session_state.data["recursos"]]
+
 st.title("Agregar Evento")  
 st.header("Nombre del evento")
 
@@ -51,10 +50,14 @@ elif(startdate != None):
     st.write(selection)
 
     verification1 = rvalido(selection)
+    user_rverification = user_rvalido(selection)
     verification2 = rvalido2(selection,starttime,endtime)
     verification3 = rvalido3(selection,startdate,enddate)
-    if not verification1[0]:
-        st.warning(verification1[1])
+    
+    if not verification1[0] or not user_rverification[0]:
+        if not verification1[0]:
+            st.warning(verification1[1])
+        else: st.warning(user_rverification[1])
     elif not verification2[0]:
         st.warning(f"{verification2[1]}, para saber mas vaya a la seccion Recursos")
     elif not verification3[0]:
