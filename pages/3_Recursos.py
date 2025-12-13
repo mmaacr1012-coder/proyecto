@@ -1,11 +1,7 @@
 import streamlit as st
 import datetime as dt
-from page_core import validdate,save_event
+from page_core import valid_date,save_event
 import json
-
-with open("data.json","r") as file:
-    if "data" not in st.session_state:
-        st.session_state.data = json.load(file)
     
 @st.dialog("Agregar recurso")
 def Add_resource():
@@ -25,19 +21,13 @@ def Add_resource():
     inclusions = st.multiselect("Inclusiones (opcional)",resources,None)
     for x in exclusions:
         if x in inclusions: flag = False
-    if name and len(name.strip()) > 0 and validdate(open,close) and type(amount) == int and flag:
+    if name and len(name.strip()) > 0 and valid_date(open,close) and type(amount) == int and flag:
         if st.button("Guardar"):
             x = {
                 "name": name,
                 "open": open.isoformat(),
                 "close": close.isoformat(),
                 "amount": amount
-            }
-            y = {
-                name:exclusions
-            }
-            z = {
-                name: inclusions
             }
             if x not in st.session_state.data["recursos"]:
                 st.session_state.data["recursos"].append(x)

@@ -2,12 +2,7 @@ import datetime as dt
 import streamlit as st
 import json
 from page_core import load_event
-with open("data.json","r") as file:
-    if "data" not in st.session_state:
-        st.session_state.data = json.load(file)
-if "backup" not in st.session_state:
-    st.session_state.backup = st.session_state.data["eventos"]
-    st.session_state.data["eventos"] = []
+
 col1,col2 = st.columns(2)
 with col1:
     if st.button(label="Ir a Agregar Evento"):

@@ -1,16 +1,8 @@
 import datetime as dt
 import streamlit as st
 import json
-from page_core import rvalido,validdate,save_event,load_event,rvalido2,rvalido3,user_rvalido
+from page_core import resource_restriction_valid,valid_date,save_event,load_event,resource_worktime_valid,resource_copies_valid,user_resource_valid
 
-if "flag" not in st.session_state:
-    st.session_state.flag = False
-with open("data.json","r") as file:
-    if "data" not in st.session_state:
-        st.session_state.data = json.load(file)
-if "backup" not in st.session_state:
-    st.session_state.backup = st.session_state.data["eventos"]
-    st.session_state.data["eventos"] = []
 resources = [x["name"] for x in st.session_state.data["recursos"]]
 
 st.title("Agregar Evento")  
@@ -43,16 +35,16 @@ if name and len(name.strip()) > 0:
     startdate = dt.datetime.combine(startday,starttime)
     enddate = dt.datetime.combine(endday,endtime)
 
-if startdate != None and not validdate(startdate,enddate):
+if startdate != None and not valid_date(startdate,enddate):
     st.warning("Fecha invalida")
 elif(startdate != None):
     selection = st.pills("Recursos",options=resources,selection_mode="multi",)
     st.write(selection)
 
-    verification1 = rvalido(selection)
-    user_rverification = user_rvalido(selection)
-    verification2 = rvalido2(selection,starttime,endtime)
-    verification3 = rvalido3(selection,startdate,enddate)
+    verification1 = resource_restriction_valid(selection)
+    user_rverification = user_resource_valid(selection)
+    verification2 = resource_worktime_valid(selection,starttime,endtime)
+    verification3 = resource_copies_valid(selection,startdate,enddate)
     
     if not verification1[0] or not user_rverification[0]:
         if not verification1[0]:

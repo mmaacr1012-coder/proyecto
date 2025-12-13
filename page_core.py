@@ -2,14 +2,14 @@ from datetime import datetime, timedelta, time
 import json
 import streamlit as st
 
-with open("data.json","r") as file:
-    data = json.load(file)
-recursos = data["recursos"]
 
-def validdate(sd,ed):
+if "flag" not in st.session_state:
+    st.session_state.flag = False
+    
+def valid_date(sd,ed):
     if sd >= ed: return False
     return True
-def user_rvalido(lista):
+def user_resource_valid(lista):
     crash = None
     for x in lista:
         if x in st.session_state.data["user_restrictions"]["exclusions"]:
@@ -23,7 +23,7 @@ def user_rvalido(lista):
                     crash = f"Los recursos {x} y {y} deben usarse simultaneamente"
                     return (False,crash)
     return (True,)
-def rvalido(lista):
+def resource_restriction_valid(lista):
     crash = None
     if "Piloto" in lista and "Arbitro" in lista:
         crash = "El piloto y el Arbitro no pueden estar juntos (se llevan mal)"
@@ -54,20 +54,18 @@ def rvalido(lista):
         return (False,crash)
     else: return (True,)
     
-def rvalido2(lista,sd,ed):
+def resource_worktime_valid(lista,sd,ed):
     crash = None
     for x in lista:
         for y in st.session_state.data["recursos"]:
             if y["name"] == x:
                 if time.fromisoformat(y["open"]) > sd or time.fromisoformat(y["close"]) < ed:
                     if x == "Arbitro" or x == "Piloto" or x == "Informatico":
-                        crash = f"El {x} no trabja en ese horario"
-                    else: crash = f"El recurso {x} no se encuentra disponible en ese horario"
+                        crash = f"El {x} solo trabaja de {y["open"][:5]} a {y["close"][:5]}"
+                    else: crash = f"El recurso {x} solo se puede usar de {y["open"][:5]} a {y["close"][:5]}"
                     return (False,crash)
     return (True,)
-
-def rvalido3(lista,sd,ed):
-    def coinciden(x,sd,ed):
+def coinciden(x,sd,ed):
         if datetime.fromisoformat(x["Starts"]) >= sd and datetime.fromisoformat(x["Ends"]) <= ed:
             return True
         elif datetime.fromisoformat(x["Starts"]) <= ed  and datetime.fromisoformat(x["Ends"]) >= ed:
@@ -75,6 +73,8 @@ def rvalido3(lista,sd,ed):
         elif datetime.fromisoformat(x["Starts"]) <= sd and datetime.fromisoformat(x["Ends"]) >= sd:
             return True
         return False
+    
+def resource_copies_valid(lista,sd,ed):
     for x in lista:
         in_use = 0
         for recurso in st.session_state.data["recursos"]:
@@ -84,7 +84,7 @@ def rvalido3(lista,sd,ed):
                 for z in y["Resources"]:
                     if z == x: in_use += 1
                 if in_use == cap: 
-                    crash = f"El recurso {x} no se encuentra disponible en ese momento"
+                    crash = f"Todas las copias del recurso {x} se encuentran en uso en ese momento"
                     return (False,crash)
     return(True,)
 def load_event():

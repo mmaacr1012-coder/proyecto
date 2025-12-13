@@ -85,6 +85,18 @@
                 "Audi",
                 "Avion",
                 "Patineta"
+            ],
+            "Pelota": [],
+            "XD": [
+                "Audi"
+            ],
+            "asdfadsfa": [
+                "Centro de Computacion",
+                "Paracaidas",
+                "Avion"
+            ],
+            "dsa": [
+                "Patineta"
             ]
         },
         "inclusions": {
@@ -95,40 +107,21 @@
     },
     "eventos": [
         {
-            "Name": "Pepe",
-            "Starts": "2025-12-07T09:30:00",
-            "Ends": "2025-12-07T10:00:00",
+            "Name": "Hola",
+            "Starts": "2025-12-19T12:41:00",
+            "Ends": "2025-12-19T13:11:00",
             "Resources": [
-                "Pelota de tenis",
-                "Pelota de futbol",
-                "Arbitro"
-            ]
-        },
-        {
-            "Name": "dsa",
-            "Starts": "2025-12-07T10:00:00",
-            "Ends": "2025-12-07T10:30:00",
-            "Resources": [
-                "Centro de Computacion",
-                "Informatico"
-            ]
-        },
-        {
-            "Name": "a",
-            "Starts": "2025-12-07T08:00:00",
-            "Ends": "2025-12-07T15:45:00",
-            "Resources": [
-                "Centro de Computacion",
-                "Informatico"
-            ]
-        },
-        {
-            "Name": "Fiesta trampolin",
-            "Starts": "2025-12-10T15:45:00",
-            "Ends": "2025-12-10T16:15:00",
-            "Resources": [
-                "Trampolin",
+                "Patineta",
                 "Protectores"
+            ]
+        },
+        {
+            "Name": "boniato",
+            "Starts": "2025-12-15T13:40:00",
+            "Ends": "2025-12-16T05:00:00",
+            "Resources": [
+                "Centro de Computacion",
+                "Informatico"
             ]
         }
     ]

@@ -1,5 +1,11 @@
 import streamlit as st
-
+import json
+with open("data.json","r") as file:
+    if "data" not in st.session_state:
+        st.session_state.data = json.load(file)
+if "backup" not in st.session_state:
+    st.session_state.backup = st.session_state.data["eventos"]
+    st.session_state.data["eventos"] = []
 # Introduccion
 st.title("Bienvenido al Gestor de Eventos")
 st.write("Aqui podras gestionar las distintas actividades del Centro Recreativo")
