@@ -2,7 +2,11 @@ import streamlit as st
 import datetime as dt
 from page_core import valid_date,save_event
 import json
-    
+
+with open("data.json","r") as file:
+    if "data" not in st.session_state:
+        st.session_state.data = json.load(file)
+        
 @st.dialog("Agregar recurso")
 def Add_resource():
     flag = True
@@ -39,4 +43,20 @@ def Add_resource():
             else: st.warning("El recurso ya existe")
 if st.button("Agregar Recurso"):
     Add_resource()
-st.dataframe(st.session_state.data["recursos"],row_height=50)
+st.dataframe(
+    st.session_state.data["recursos"],
+        column_config={
+            "name": st.column_config.Column(
+            "Nombre",
+        ),        
+            "open": st.column_config.Column(
+            "Abre",
+        ),        
+            "close": st.column_config.Column(
+            "Cierra",
+        ),
+            "amount": st.column_config.Column(
+            "Cantidad",
+        ),
+    },
+    row_height=50)

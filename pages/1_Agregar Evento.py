@@ -3,6 +3,13 @@ import streamlit as st
 import json
 from page_core import resource_restriction_valid,valid_date,save_event,load_event,resource_worktime_valid,resource_copies_valid,user_resource_valid
 
+with open("data.json","r") as file:
+    if "data" not in st.session_state:
+        st.session_state.data = json.load(file)
+if "backup" not in st.session_state:
+    st.session_state.backup = st.session_state.data["eventos"]
+    st.session_state.data["eventos"] = []
+    
 resources = [x["name"] for x in st.session_state.data["recursos"]]
 
 st.title("Agregar Evento")  
