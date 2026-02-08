@@ -2,10 +2,6 @@ from datetime import datetime, timedelta, time
 import json
 import streamlit as st
 
-
-if "flag" not in st.session_state:
-    st.session_state.flag = False
-    
 def valid_date(sd,ed):
     if sd >= ed: return False
     return True
@@ -73,6 +69,9 @@ def coinciden(x,sd,ed):
         elif datetime.fromisoformat(x["Starts"]) <= sd and datetime.fromisoformat(x["Ends"]) >= sd:
             return True
         return False
+
+if "flag" not in st.session_state:
+    st.session_state.flag = (False,)
     
 def resource_copies_valid(lista,sd,ed):
     for x in lista:
@@ -83,9 +82,19 @@ def resource_copies_valid(lista,sd,ed):
             if coinciden(y,sd,ed):
                 for z in y["Resources"]:
                     if z == x: in_use += 1
-                if in_use == cap: 
-                    crash = f"Todas las copias del recurso {x} se encuentran en uso en ese momento"
-                    return (False,crash)
+                if in_use == cap:
+                    newsd = sd + timedelta(days=1)
+                    newed = ed + timedelta(days=1)
+                    while not st.session_state.flag[0]:
+                        newsd +=  timedelta(days=1)
+                        newed +=  timedelta(days=1)
+                        st.session_state.flag = resource_copies_valid(lista,newsd,newed)
+                        if st.session_state.flag[0]:
+                            if x == "Piloto" or x == "Arbitro" or x == "Informatico":
+                                crash = f"Todos los {x}s se encuentran ocupados en ese momento, habra uno disponible desde el {newsd} al {newed}"
+                            else: crash = f"Todas las copias del recurso {x} se encuentran en uso en ese momento, estara disponible desde el {newsd} al {newed}"
+                            st.session_state.flag = (False,)
+                            return (False,crash)
     return(True,)
 def load_event():
     if st.session_state.data["eventos"] != st.session_state.backup:

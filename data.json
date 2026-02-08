@@ -77,12 +77,6 @@
             "open": "10:00:00",
             "close": "18:30:00",
             "amount": 2
-        },
-        {
-            "name": "hdfshfas",
-            "open": "16:23:00",
-            "close": "16:53:00",
-            "amount": 1
         }
     ],
     "user_restrictions": {
@@ -91,41 +85,21 @@
                 "Audi",
                 "Avion",
                 "Patineta"
-            ],
-            "Pelota": [],
-            "XD": [
-                "Audi"
-            ],
-            "asdfadsfa": [
-                "Centro de Computacion",
-                "Paracaidas",
-                "Avion"
-            ],
-            "dsa": [
-                "Patineta"
-            ],
-            "hdfshfas": [
-                "Pala",
-                "Piloto"
             ]
         },
         "inclusions": {
             "Trampolin": [
                 "Protectores"
-            ],
-            "hdfshfas": [
-                "Pelota de futbol"
             ]
         }
     },
     "eventos": [
         {
-            "Name": "fsafasd",
-            "Starts": "2026-01-23T15:45:00",
-            "Ends": "2026-01-23T16:15:00",
+            "Name": "Trabajo",
+            "Starts": "2026-02-07T21:47:00",
+            "Ends": "2026-02-13T22:17:00",
             "Resources": [
-                "Centro de Computacion",
-                "Informatico"
+                "Pala"
             ]
         }
     ]

@@ -9,7 +9,9 @@ with open("data.json","r") as file:
 if "backup" not in st.session_state:
     st.session_state.backup = st.session_state.data["eventos"]
     st.session_state.data["eventos"] = []
-    
+if "flag" not in st.session_state:
+    st.session_state.flag = (False,)
+        
 resources = [x["name"] for x in st.session_state.data["recursos"]]
 
 st.title("Agregar Evento")  
