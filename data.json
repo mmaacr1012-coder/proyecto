@@ -61,18 +61,6 @@
             "amount": 5
         },
         {
-            "name": "Pala",
-            "open": "00:00:00",
-            "close": "23:45:00",
-            "amount": 1
-        },
-        {
-            "name": "Audi",
-            "open": "01:45:00",
-            "close": "07:00:00",
-            "amount": 12
-        },
-        {
             "name": "Trampolin",
             "open": "10:00:00",
             "close": "18:30:00",
@@ -93,14 +81,5 @@
             ]
         }
     },
-    "eventos": [
-        {
-            "Name": "Trabajo",
-            "Starts": "2026-02-07T21:47:00",
-            "Ends": "2026-02-13T22:17:00",
-            "Resources": [
-                "Pala"
-            ]
-        }
-    ]
+    "eventos": []
 }
