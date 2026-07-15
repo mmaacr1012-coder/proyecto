@@ -24,7 +24,7 @@ def resource_restriction_valid(lista):
     if "Piloto" in lista and "Arbitro" in lista:
         crash = "El piloto y el Arbitro no pueden estar juntos (se llevan mal)"
         return (False,crash)
-    elif("Pelota de futbol" in lista or "Pelota de tennis" in lista) and "Protectores" in lista:
+    elif("Pelota de futbol" in lista or "Pelota de tenis" in lista) and "Protectores" in lista:
         crash = "No puedes utilizar pelotas con Protectores (estos dificultan la movilidad)"
         return (False,crash)
     elif("Skate" in lista or "Avion" in lista) and "Centro de Computacion" in lista:
